@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نسق — ملابس رجالي</title>
+  <meta name="description" content="كوليكشن صيف رجالي بسيط: تيشيرتات نص كم، تانكات بدون أكمام، وبناطيل. الطلب على واتساب.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطي للمحتوى</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html">
+        <b data-brand-name>نسق</b>
+        <span data-brand-tagline>ملابس رجالي</span>
+      </a>
+      <nav class="main-nav" aria-label="الأقسام">
+        <a href="category.html" >كل المنتجات</a>
+        <a href="category.html?cat=half-sleeve" data-category-link="half-sleeve">نص كم</a>
+        <a href="category.html?cat=sleeveless" data-category-link="sleeveless">بدون أكمام</a>
+        <a href="category.html?cat=trousers" data-category-link="trousers">بناطيل</a>
+      </nav>
+      <a class="cart-link" href="cart.html">
+        السلة
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="chip-row" aria-label="الأقسام">
+        <a class="chip" href="category.html">كل المنتجات</a>
+        <a class="chip" href="category.html?cat=half-sleeve" data-category-link="half-sleeve">نص كم</a>
+        <a class="chip" href="category.html?cat=sleeveless" data-category-link="sleeveless">بدون أكمام</a>
+        <a class="chip" href="category.html?cat=trousers" data-category-link="trousers">بناطيل</a>
+      </nav>
+    </div>
+
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">كوليكشن صيف بسيط</h1>
+        <p data-brand-intro>قطع قليلة، مقاسات واضحة، وطلب على واتساب.</p>
+        <p><a class="btn" href="#products">شوف الكوليكشن</a></p>
+      </div>
+      <figure class="hero-media" data-hero-media>
+        <img src="assets/img/hero.jpg" alt="موديل لابس من الكوليكشن" width="1000" height="1250" fetchpriority="high" decoding="async">
+      </figure>
+    </section>
+
+    <section class="section wrap" aria-labelledby="categories-title">
+      <div class="section-head">
+        <h2 id="categories-title">الأقسام</h2>
+      </div>
+      <div class="category-grid" data-category-list></div>
+    </section>
+
+    <section class="section wrap" id="products" aria-labelledby="products-title">
+      <div class="section-head">
+        <h2 id="products-title">من الكوليكشن</h2>
+        <a href="category.html">كل المنتجات</a>
+      </div>
+      <div data-latest-products></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span data-year></span> <span data-brand-name>نسق</span> — <span data-brand-tagline>ملابس رجالي</span></p>
+      <p><a data-wa-link href="https://wa.me/201025893610">اطلب أو اسأل على واتساب</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
