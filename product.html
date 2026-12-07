@@ -58,6 +58,23 @@
           <div class="size-options" data-product-sizes role="group" aria-labelledby="size-label"></div>
           <p class="note-line" data-model-note hidden></p>
         </div>
+        <form class="size-suggest" data-size-suggest aria-labelledby="size-suggest-title" novalidate>
+          <p class="size-suggest-title" id="size-suggest-title">اقتراح المقاس من طولك ووزنك</p>
+          <div class="size-suggest-row">
+            <div class="field">
+              <label for="height-input">الطول (سم)</label>
+              <input id="height-input" name="height" type="number" inputmode="numeric"
+                     min="120" max="220" step="1" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="weight-input">الوزن (كجم)</label>
+              <input id="weight-input" name="weight" type="number" inputmode="numeric"
+                     min="30" max="200" step="1" autocomplete="off">
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-block" type="submit">اقترح مقاس</button>
+          <p class="size-suggest-result" data-size-suggest-result role="status" aria-live="polite" hidden></p>
+        </form>
         <details class="size-chart" data-size-chart hidden>
           <summary>جدول المقاسات</summary>
           <div class="size-chart-body" data-size-chart-body></div>

@@ -57,6 +57,48 @@
     }
   }
 
+  /* اقتراح المقاس من الطول والوزن — من sizeGuide في products.json */
+  const suggestForm = document.querySelector('[data-size-suggest]');
+  const suggestResult = document.querySelector('[data-size-suggest-result]');
+  const guide = site.sizeGuide;
+  if (suggestForm && suggestResult && guide) {
+    /* البناطيل = القسم اللي id بتاعه trousers، وأي قسم تاني بيتعامل كتيشيرت */
+    const kind = product.category === 'trousers' ? 'trousers' : 'tops';
+    const heightInput = document.querySelector('#height-input');
+    const weightInput = document.querySelector('#weight-input');
+
+    const showSuggestion = (text) => {
+      suggestResult.textContent = text;
+      suggestResult.hidden = false;
+    };
+
+    suggestForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const height = Number(heightInput.value);
+      const weight = Number(weightInput.value);
+
+      if (!height || !weight) {
+        showSuggestion('اكتب الطول والوزن الأول.');
+        return;
+      }
+      if (height < 120 || height > 220 || weight < 30 || weight > 200) {
+        showSuggestion('راجع الأرقام: الطول بالسنتيمتر والوزن بالكيلو.');
+        return;
+      }
+
+      const suggestion = Shared.suggestSize(guide, kind, product.sizes || [], height, weight);
+      if (!suggestion) {
+        showSuggestion('مفيش اقتراح للرقم ده، شوف جدول المقاسات.');
+        return;
+      }
+
+      let message = 'المقاس المقترح: ' + suggestion.size + '.';
+      if (suggestion.disagree) message += ' ' + (guide.biggerNote || '');
+      message += ' ' + (guide.note || '');
+      showSuggestion(message.trim());
+    });
+  }
+
   /* جدول مقاسات القسم — من sizeChart في products.json */
   const chart = category && category.sizeChart;
   const chartBox = document.querySelector('[data-size-chart]');

@@ -1044,3 +1044,42 @@ textarea[aria-invalid="true"] {
   font-size: 13px;
   color: var(--muted);
 }
+
+.size-suggest {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.size-suggest-title {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.size-suggest-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.size-suggest .field {
+  gap: 4px;
+}
+
+.size-suggest .field label {
+  font-size: 13px;
+}
+
+.size-suggest .btn {
+  min-height: 44px;
+}
+
+.size-suggest-result {
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}

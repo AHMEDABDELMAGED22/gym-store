@@ -78,6 +78,44 @@ const Shared = (() => {
     return parts.length ? 'الموديل ' + parts.join('، ') + '.' : '';
   }
 
+  /** أول شريحة في الجدول قيمتها أكبر من أو تساوي الرقم */
+  function bandSize(bands, kind, value) {
+    if (!bands || !bands.length) return null;
+    for (const band of bands) {
+      if (value <= Number(band.max)) return band[kind] || null;
+    }
+    return bands[bands.length - 1][kind] || null;
+  }
+
+  /**
+   * يقترح مقاس من الطول والوزن حسب sizeGuide في products.json.
+   * بيرجّع { size, disagree } — disagree معناها إن شريحة الطول وشريحة الوزن
+   * أدّوا مقاسين مختلفين، وساعتها بناخد الأكبر.
+   */
+  function suggestSize(guide, kind, sizes, height, weight) {
+    if (!guide || !sizes || !sizes.length) return null;
+
+    const fromHeight = bandSize(guide.height, kind, height);
+    const fromWeight = bandSize(guide.weight, kind, weight);
+    if (!fromHeight || !fromWeight) return null;
+
+    /* ترتيب المقاسات من الجدول نفسه، عشان نعرف أنهي مقاس أكبر */
+    const order = [];
+    (guide.height || []).concat(guide.weight || []).forEach((band) => {
+      const size = band[kind];
+      if (size && order.indexOf(size) === -1) order.push(size);
+    });
+    const rank = (size) => order.indexOf(size);
+
+    const bigger = rank(fromHeight) >= rank(fromWeight) ? fromHeight : fromWeight;
+
+    /* لو المقاس مش موجود في القطعة، بناخد أقرب مقاس متاح أكبر منه */
+    const available = sizes.slice().sort((a, b) => rank(a) - rank(b));
+    const size = available.find((item) => rank(item) >= rank(bigger)) || available[available.length - 1];
+
+    return { size, disagree: fromHeight !== fromWeight };
+  }
+
   /** كارت منتج في الشبكة */
   function productCard(product) {
     const link = el('a', { href: 'product.html?id=' + encodeURIComponent(product.id) }, [
@@ -135,5 +173,5 @@ const Shared = (() => {
     );
   }
 
-  return { el, renderChrome, modelNote, productCard, productGrid, toast, fail };
+  return { el, renderChrome, modelNote, suggestSize, productCard, productGrid, toast, fail };
 })();

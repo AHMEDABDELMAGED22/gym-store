@@ -18,7 +18,8 @@ const Site = (() => {
     data = {
       ...site,
       categories: catalogue.categories || [],
-      products: catalogue.products || []
+      products: catalogue.products || [],
+      sizeGuide: catalogue.sizeGuide || null
     };
     data.byId = new Map(data.products.map((product) => [product.id, product]));
     return data;

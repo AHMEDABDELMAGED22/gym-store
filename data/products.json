@@ -1,4 +1,24 @@
 {
+  "sizeGuide": {
+    "note": "دليل تقريبي، وجدول المقاسات فوق هو اللي يتحكم.",
+    "biggerNote": "الطول والوزن مش على نفس المقاس، فخدنا الأكبر.",
+    "height": [
+      { "max": 165, "tops": "S", "trousers": "30" },
+      { "max": 172, "tops": "M", "trousers": "32" },
+      { "max": 178, "tops": "L", "trousers": "32" },
+      { "max": 184, "tops": "XL", "trousers": "34" },
+      { "max": 190, "tops": "2XL", "trousers": "36" },
+      { "max": 220, "tops": "2XL", "trousers": "38" }
+    ],
+    "weight": [
+      { "max": 62, "tops": "S", "trousers": "30" },
+      { "max": 70, "tops": "M", "trousers": "32" },
+      { "max": 78, "tops": "L", "trousers": "32" },
+      { "max": 88, "tops": "XL", "trousers": "34" },
+      { "max": 98, "tops": "2XL", "trousers": "36" },
+      { "max": 200, "tops": "2XL", "trousers": "38" }
+    ]
+  },
   "categories": [
     {
       "id": "half-sleeve",
