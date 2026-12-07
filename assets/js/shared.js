@@ -78,7 +78,7 @@ const Shared = (() => {
 
     if (kind === 'trousers' && model.trousersSize) {
       parts.push('لابس مقاس ' + model.trousersSize);
-    } else if (kind !== 'trousers' && model.size) {
+    } else if (kind === 'tops' && model.size) {
       parts.push('لابس مقاس ' + model.size);
     } else if (!kind && model.size && model.trousersSize) {
       parts.push('لابس مقاس ' + model.size + ' فوق و' + model.trousersSize + ' تحت');
