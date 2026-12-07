@@ -68,11 +68,22 @@ const Shared = (() => {
     });
   }
 
-  /** جملة مقاس الموديل اللي في الهيرو: الموديل لابس مقاس M، طوله 180 سم، وزنه 75 كجم. */
-  function modelNote(model) {
+  /**
+   * جملة مقاس الموديل اللي في الهيرو.
+   * kind = 'tops' أو 'trousers' في صفحة المنتج، ومن غير kind (الرئيسية) بنقول الاتنين.
+   */
+  function modelNote(model, kind) {
     if (!model) return '';
     const parts = [];
-    if (model.size) parts.push('لابس مقاس ' + model.size);
+
+    if (kind === 'trousers' && model.trousersSize) {
+      parts.push('لابس مقاس ' + model.trousersSize);
+    } else if (kind !== 'trousers' && model.size) {
+      parts.push('لابس مقاس ' + model.size);
+    } else if (!kind && model.size && model.trousersSize) {
+      parts.push('لابس مقاس ' + model.size + ' فوق و' + model.trousersSize + ' تحت');
+    }
+
     if (model.heightCm) parts.push('طوله ' + model.heightCm + ' سم');
     if (model.weightKg) parts.push('وزنه ' + model.weightKg + ' كجم');
     return parts.length ? 'الموديل ' + parts.join('، ') + '.' : '';

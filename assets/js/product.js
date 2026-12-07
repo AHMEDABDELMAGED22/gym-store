@@ -24,6 +24,8 @@
   }
 
   const category = Site.category(product.category);
+  /* البناطيل = القسم اللي id بتاعه trousers، وأي قسم تاني بيتعامل كتيشيرت */
+  const kind = product.category === 'trousers' ? 'trousers' : 'tops';
   document.title = product.name + ' — ' + site.brand.name;
 
   document.querySelector('[data-breadcrumb-category]').textContent = category ? category.name : '';
@@ -50,7 +52,7 @@
   /* مقاس الموديل — نفس البيانات اللي تحت صورة الهيرو */
   const modelLine = document.querySelector('[data-model-note]');
   if (modelLine) {
-    const note = Shared.modelNote(site.hero && site.hero.model);
+    const note = Shared.modelNote(site.hero && site.hero.model, kind);
     if (note) {
       modelLine.textContent = note;
       modelLine.hidden = false;
@@ -62,8 +64,6 @@
   const suggestResult = document.querySelector('[data-size-suggest-result]');
   const guide = site.sizeGuide;
   if (suggestForm && suggestResult && guide) {
-    /* البناطيل = القسم اللي id بتاعه trousers، وأي قسم تاني بيتعامل كتيشيرت */
-    const kind = product.category === 'trousers' ? 'trousers' : 'tops';
     const heightInput = document.querySelector('#height-input');
     const weightInput = document.querySelector('#weight-input');
 
