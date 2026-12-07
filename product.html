@@ -52,12 +52,20 @@
         <h1 data-product-name></h1>
         <p class="price" data-product-price></p>
         <p class="product-desc" data-product-description></p>
+        <p class="fit-note" data-product-fit hidden></p>
         <div class="field">
           <span class="field-label" id="size-label">المقاس</span>
           <div class="size-options" data-product-sizes role="group" aria-labelledby="size-label"></div>
+          <p class="note-line" data-model-note hidden></p>
         </div>
+        <details class="size-chart" data-size-chart hidden>
+          <summary>جدول المقاسات</summary>
+          <div class="size-chart-body" data-size-chart-body></div>
+        </details>
+        <a class="btn btn-secondary btn-block" data-size-help href="#" hidden>مش عارف مقاسك؟ اسألنا على واتساب</a>
         <button class="btn btn-block" type="button" data-add-to-cart>أضف للسلة</button>
         <p class="muted" data-shipping-note></p>
+        <p class="policy-note" data-exchange-policy hidden></p>
       </div>
     </section>
   </main>

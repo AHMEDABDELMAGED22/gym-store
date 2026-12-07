@@ -68,6 +68,16 @@ const Shared = (() => {
     });
   }
 
+  /** جملة مقاس الموديل اللي في الهيرو: الموديل لابس مقاس M، طوله 180 سم، وزنه 75 كجم. */
+  function modelNote(model) {
+    if (!model) return '';
+    const parts = [];
+    if (model.size) parts.push('لابس مقاس ' + model.size);
+    if (model.heightCm) parts.push('طوله ' + model.heightCm + ' سم');
+    if (model.weightKg) parts.push('وزنه ' + model.weightKg + ' كجم');
+    return parts.length ? 'الموديل ' + parts.join('، ') + '.' : '';
+  }
+
   /** كارت منتج في الشبكة */
   function productCard(product) {
     const link = el('a', { href: 'product.html?id=' + encodeURIComponent(product.id) }, [
@@ -82,6 +92,7 @@ const Shared = (() => {
       el('div', { class: 'product-card-body' }, [
         el('span', { class: 'product-card-name', text: product.name }),
         el('span', { class: 'price', text: Site.price(product.price) }),
+        product.fit ? el('span', { class: 'product-card-fit', text: product.fit }) : null,
         product.available === false ? el('span', { class: 'badge', text: 'غير متوفر حالياً' }) : null
       ])
     ]);
@@ -124,5 +135,5 @@ const Shared = (() => {
     );
   }
 
-  return { el, renderChrome, productCard, productGrid, toast, fail };
+  return { el, renderChrome, modelNote, productCard, productGrid, toast, fail };
 })();

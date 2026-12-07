@@ -40,6 +40,68 @@
   document.querySelector('[data-product-description]').textContent = product.description || '';
   document.querySelector('[data-shipping-note]').textContent = site.shippingNote || '';
 
+  /* ملاحظة القصة — من حقل fit في products.json */
+  const fitNote = document.querySelector('[data-product-fit]');
+  if (fitNote && product.fit) {
+    fitNote.textContent = product.fit;
+    fitNote.hidden = false;
+  }
+
+  /* مقاس الموديل — نفس البيانات اللي تحت صورة الهيرو */
+  const modelLine = document.querySelector('[data-model-note]');
+  if (modelLine) {
+    const note = Shared.modelNote(site.hero && site.hero.model);
+    if (note) {
+      modelLine.textContent = note;
+      modelLine.hidden = false;
+    }
+  }
+
+  /* جدول مقاسات القسم — من sizeChart في products.json */
+  const chart = category && category.sizeChart;
+  const chartBox = document.querySelector('[data-size-chart]');
+  const chartBody = document.querySelector('[data-size-chart-body]');
+  if (chartBox && chartBody && chart && chart.columns && chart.rows) {
+    const head = Shared.el('tr', {}, chart.columns.map((column) => (
+      Shared.el('th', { scope: 'col', text: column })
+    )));
+    const rows = chart.rows.map((row) => Shared.el('tr', {}, row.map((cell, index) => (
+      index === 0
+        ? Shared.el('th', { scope: 'row', text: cell })
+        : Shared.el('td', { text: cell })
+    ))));
+
+    chartBody.append(
+      Shared.el('table', {}, [
+        Shared.el('caption', { class: 'visually-hidden', text: 'جدول مقاسات ' + category.name }),
+        Shared.el('thead', {}, [head]),
+        Shared.el('tbody', {}, rows)
+      ])
+    );
+    (chart.howTo || []).forEach((line) => {
+      chartBody.append(Shared.el('p', { class: 'size-chart-how', text: line }));
+    });
+    chartBox.hidden = false;
+  }
+
+  /* زرار الواتساب اللي بيفتح رسالة فيها اسم المنتج */
+  const helpLink = document.querySelector('[data-size-help]');
+  if (helpLink) {
+    const message = 'السلام عليكم، مش عارف مقاس ' + product.name +
+      ' يناسبني إيه. ممكن تساعدوني؟';
+    helpLink.href = 'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent(message);
+    helpLink.hidden = false;
+  }
+
+  /* سياسة الاستبدال — مفيش نص دلوقتي في site.json، فمش بتظهر */
+  const policy = document.querySelector('[data-exchange-policy]');
+  const policyData = site.exchangePolicy;
+  if (policy && policyData && policyData.text && policyData.text.trim()) {
+    if (policyData.title) policy.append(Shared.el('strong', { text: policyData.title + ': ' }));
+    policy.append(document.createTextNode(policyData.text));
+    policy.hidden = false;
+  }
+
   const sizesHolder = document.querySelector('[data-product-sizes]');
   const addButton = document.querySelector('[data-add-to-cart]');
   const sizes = product.sizes || [];

@@ -7,9 +7,18 @@
   "whatsapp": "201025893610",
   "currency": "ج.م",
   "shippingNote": "الشحن ٦٠ ج.م لكل المحافظات، والدفع عند الاستلام.",
+  "exchangePolicy": {
+    "title": "الاستبدال",
+    "text": ""
+  },
   "hero": {
     "image": "assets/img/hero.jpg",
     "alt": "موديل واقف بلبس تيشيرت نص كم كريمي وبنطلون بيج، وفوق كتفه تانك أسود",
+    "model": {
+      "size": "M",
+      "heightCm": 180,
+      "weightKg": 75
+    },
     "hotspots": [
       {
         "product": "tee-cream",

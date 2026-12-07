@@ -21,6 +21,16 @@ function buildHero(site) {
   image.src = site.hero.image;
   image.alt = site.hero.alt || '';
 
+  /* مقاس الموديل اللي لابس القطع في الصورة — بيتغيّر مع الصورة من site.json */
+  const modelLine = document.querySelector('[data-hero-model]');
+  if (modelLine) {
+    const note = Shared.modelNote(site.hero.model);
+    if (note) {
+      modelLine.textContent = note;
+      modelLine.hidden = false;
+    }
+  }
+
   /* نسبة الصورة بتتظبط من الصورة نفسها، عشان النقط تفضل في مكانها
      مهما كانت أبعاد الصورة اللي تتحط بعدين */
   image.addEventListener('load', () => {
@@ -128,6 +138,7 @@ function buildSpotCard() {
   const image = Shared.el('img', { alt: '', width: '124', height: '156' });
   const name = Shared.el('h3', {});
   const price = Shared.el('p', { class: 'price' });
+  const fit = Shared.el('p', { class: 'spot-card-fit', hidden: 'hidden' });
   const select = Shared.el('select', { 'aria-label': 'المقاس' });
   const addButton = Shared.el('button', { class: 'btn', type: 'button', text: 'أضف للسلة' });
   const more = Shared.el('a', { class: 'spot-card-more', text: 'شوف تفاصيل المنتج' });
@@ -146,7 +157,7 @@ function buildSpotCard() {
     close,
     Shared.el('div', { class: 'spot-card-head' }, [
       image,
-      Shared.el('div', {}, [name, price])
+      Shared.el('div', {}, [name, price, fit])
     ]),
     Shared.el('div', { class: 'spot-card-actions' }, [select, addButton]),
     more
@@ -158,6 +169,8 @@ function buildSpotCard() {
     image.alt = product.alt || '';
     name.textContent = product.name;
     price.textContent = Site.price(product.price);
+    fit.textContent = product.fit || '';
+    fit.hidden = !product.fit;
     more.href = 'product.html?id=' + encodeURIComponent(product.id);
 
     select.innerHTML = '';
