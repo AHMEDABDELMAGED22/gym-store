@@ -113,8 +113,11 @@ function placeCard(card, media, button) {
   if (left < 8) left = dotRect.left - mediaRect.left + gap;
   left = Math.min(Math.max(8, left), Math.max(8, mediaRect.width - cardRect.width - 8));
 
+  /* الكارت بيتظبط رأسياً على النقطة، وبيفضل بعيد عن أعلى الصورة
+     عشان ميتغطّاش وش الموديل */
+  const minTop = mediaRect.height * 0.16;
   let top = dotRect.top - mediaRect.top - cardRect.height / 2;
-  top = Math.min(Math.max(8, top), Math.max(8, mediaRect.height - cardRect.height - 8));
+  top = Math.min(Math.max(minTop, top), Math.max(minTop, mediaRect.height - cardRect.height - 12));
 
   card.style.left = left + 'px';
   card.style.top = top + 'px';
