@@ -1,0 +1,108 @@
+{
+  "categories": [
+    { "id": "half-sleeve", "name": "نص كم" },
+    { "id": "sleeveless", "name": "بدون أكمام" },
+    { "id": "trousers", "name": "بناطيل" }
+  ],
+  "products": [
+    {
+      "id": "tee-cream",
+      "name": "تيشيرت نص كم قطن كريمي",
+      "category": "half-sleeve",
+      "price": 450,
+      "image": "assets/img/products/tee-cream.jpg",
+      "alt": "تيشيرت نص كم قطن كريمي مفرود على خلفية فاتحة",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "description": "قطن ١٠٠٪، قصة مستقيمة واسعة شوية، خامة خفيفة تسمح بالتهوية في الحر. الرقبة دائرية بحياكة مزدوجة.",
+      "available": true
+    },
+    {
+      "id": "tee-black",
+      "name": "تيشيرت نص كم قطن أسود",
+      "category": "half-sleeve",
+      "price": 450,
+      "image": "assets/img/products/tee-black.jpg",
+      "alt": "تيشيرت نص كم قطن أسود مفرود على خلفية فاتحة",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "description": "قطن ١٠٠٪، قصة مستقيمة، لون أسود ثابت بعد الغسيل. نفس قصة التيشيرت الكريمي.",
+      "available": true
+    },
+    {
+      "id": "tee-olive",
+      "name": "تيشيرت نص كم قطن زيتي",
+      "category": "half-sleeve",
+      "price": 450,
+      "image": "assets/img/products/tee-olive.jpg",
+      "alt": "تيشيرت نص كم قطن زيتي مفرود على خلفية فاتحة",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "description": "قطن ١٠٠٪، قصة مستقيمة، لون زيتي هادي. نفس قصة التيشيرت الكريمي.",
+      "available": true
+    },
+    {
+      "id": "tank-white",
+      "name": "تانك بدون أكمام أبيض",
+      "category": "sleeveless",
+      "price": 350,
+      "image": "assets/img/products/tank-white.jpg",
+      "alt": "تانك أبيض بدون أكمام مفرود على خلفية فاتحة",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "description": "قطن مضلع، رقبة دائرية، مناسب للتمرين واللبس اليومي. القصة مش ضيقة على الجسم.",
+      "available": true
+    },
+    {
+      "id": "tank-charcoal",
+      "name": "تانك بدون أكمام فحمي",
+      "category": "sleeveless",
+      "price": 350,
+      "image": "assets/img/products/tank-charcoal.jpg",
+      "alt": "تانك فحمي بدون أكمام مفرود على خلفية فاتحة",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "description": "قطن مضلع، رقبة دائرية، لون فحمي غامق. نفس قصة التانك الأبيض.",
+      "available": true
+    },
+    {
+      "id": "tank-sand",
+      "name": "تانك بدون أكمام رملي",
+      "category": "sleeveless",
+      "price": 350,
+      "image": "assets/img/products/tank-sand.jpg",
+      "alt": "تانك رملي بدون أكمام مفرود على خلفية فاتحة",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "description": "قطن مضلع، رقبة دائرية، لون رملي فاتح. نفس قصة التانك الأبيض.",
+      "available": true
+    },
+    {
+      "id": "trousers-black",
+      "name": "بنطلون قطن أسود",
+      "category": "trousers",
+      "price": 700,
+      "image": "assets/img/products/trousers-black.jpg",
+      "alt": "بنطلون قطن أسود مفرود على خلفية فاتحة",
+      "sizes": ["30", "32", "34", "36", "38"],
+      "description": "قطن تويل، قصة مستقيمة، جيوب جانبية، وحزام داخلي مطاط خفيف. مناسب للصيف.",
+      "available": true
+    },
+    {
+      "id": "trousers-beige",
+      "name": "بنطلون قطن بيج",
+      "category": "trousers",
+      "price": 700,
+      "image": "assets/img/products/trousers-beige.jpg",
+      "alt": "بنطلون قطن بيج مفرود على خلفية فاتحة",
+      "sizes": ["30", "32", "34", "36", "38"],
+      "description": "قطن تويل، قصة مستقيمة، لون بيج هادي. نفس قصة البنطلون الأسود.",
+      "available": true
+    },
+    {
+      "id": "trousers-olive",
+      "name": "بنطلون قطن زيتي",
+      "category": "trousers",
+      "price": 700,
+      "image": "assets/img/products/trousers-olive.jpg",
+      "alt": "بنطلون قطن زيتي مفرود على خلفية فاتحة",
+      "sizes": ["30", "32", "34", "36", "38"],
+      "description": "قطن تويل، قصة مستقيمة، لون زيتي. نفس قصة البنطلون الأسود.",
+      "available": true
+    }
+  ]
+}
